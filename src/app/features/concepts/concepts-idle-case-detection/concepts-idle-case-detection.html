@@ -1,0 +1,90 @@
+<div class="dashboard-container">
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+    <h1 class="page-title">Angular Idle Detection Mechanism</h1>
+
+    <p class="page-description">
+      In enterprise applications such as banking systems, police dashboards, and
+      admin portals, it is important to detect user inactivity to protect
+      sensitive data. Angular applications can monitor user actions such as
+      mouse movement, keyboard input, or clicks using RxJS streams. When no
+      activity is detected for a specified duration, the application can warn
+      the user and eventually lock the session to prevent unauthorized access.
+    </p>
+  </section>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard" [class.blur]="status === 'Session Expired 🔒'">
+    <header class="header">
+      <h2>Enterprise Security Dashboard</h2>
+
+      <div class="activity-indicator">
+        <span class="pulse"></span>
+
+        <span>{{ status }}</span>
+      </div>
+    </header>
+
+    <!-- Dashboard Cards -->
+
+    <div class="dashboard-grid">
+      <div class="card">
+        <h3>User Analytics</h3>
+        <p>Active Users: 1,245</p>
+      </div>
+
+      <div class="card">
+        <h3>System Logs</h3>
+        <p>Monitoring security events</p>
+      </div>
+
+      <div class="card">
+        <h3>Payments</h3>
+        <p>Today's Revenue: ₹4.2L</p>
+      </div>
+
+      <div class="card">
+        <h3>Server Status</h3>
+        <p>All services operational</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- IDLE WARNING POPUP -->
+
+  <div *ngIf="status === 'User is Idle ⚠'" class="modal-overlay">
+    <div class="glass-modal">
+      <h2>⚠ Inactivity Detected</h2>
+
+      <p class="modal-text">Your session will expire soon due to inactivity.</p>
+
+      <!-- COUNTDOWN CIRCLE -->
+
+      <div class="countdown-wrapper">
+        <svg width="140" height="140">
+          <circle cx="70" cy="70" r="55" class="circle-bg"></circle>
+
+          <circle cx="70" cy="70" r="55" class="circle-progress"></circle>
+        </svg>
+
+        <span class="countdown-number"> {{ countdown }} </span>
+      </div>
+
+      <button class="continue-btn" (click)="stayActive()">
+        Continue Session
+      </button>
+    </div>
+  </div>
+
+  <!-- LOCK SCREEN -->
+
+  <div *ngIf="status === 'Session Expired 🔒'" class="lock-screen">
+    <div class="lock-card">
+      <h2>🔒 Session Locked</h2>
+
+      <p>Your session expired due to inactivity.</p>
+
+      <button (click)="unlockSession()">Unlock Dashboard</button>
+    </div>
+  </div>
+</div>
