@@ -18,6 +18,14 @@ export const routes: Routes = [
     title: 'Idle Case Detection · Angular Storyverse',
   },
   {
+    path: 'concept/jwt-token-refresh',
+    loadComponent: () =>
+      import('./features/concepts/jwt-refresh-token/jwt-refresh-token').then(
+        (m) => m.JwtRefreshToken,
+      ),
+    title: 'JWT Token Refresh Mechanism · Angular Storyverse',
+  },
+  {
     path: 'concept/components',
     loadComponent: () =>
       import('./features/concepts/concept-components/concept-components-page.component').then(

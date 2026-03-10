@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+@keyframes gridMove {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(40px);
+  }
+}
+
+.animate-gridMove {
+  animation: gridMove 12s linear infinite;
+}

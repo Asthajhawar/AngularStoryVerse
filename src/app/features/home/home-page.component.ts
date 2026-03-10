@@ -28,6 +28,14 @@ export class HomePageComponent {
       accent: 'from-cyan-400 via-blue-500 to-purple-500',
     },
     {
+      id: 'jwt-refresh',
+      title: 'JWT Token Refresh Mechanism',
+      description:
+        'Automatically refresh expired JWT tokens using interceptors.',
+      route: '/concept/jwt-token-refresh',
+      accent: 'from-orange-400 via-pink-500 to-rose-500',
+    },
+    {
       id: 'components',
       title: 'Components',
       description: 'Build UI chapters with reusable building blocks.',
